@@ -43,9 +43,14 @@
 
   .stage{
     min-height:100dvh;
-    display:grid;
-    place-items:center;
-    padding:clamp(20px,5vw,48px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(20px,5vw,48px) 0;
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
   }
 
   .screen{display:none;width:100%;}
@@ -53,7 +58,7 @@
   @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
 
   /* ---------- envelope ---------- */
-  #screen-envelope{max-width:520px;margin-inline:auto;text-align:center;}
+  #screen-envelope{max-width:520px;margin-inline:auto;text-align:center;padding-inline:clamp(16px,5vw,24px);}
   .eyebrow{
     font-family:"Caveat",cursive;
     font-size:clamp(1.5rem,6vw,2.1rem);
@@ -113,7 +118,7 @@
   @keyframes pulse{0%,100%{opacity:.55;}50%{opacity:1;}}
 
   /* ---------- note ---------- */
-  #screen-note{max-width:620px;margin-inline:auto;}
+  #screen-note{max-width:620px;margin-inline:auto;padding-inline:clamp(16px,5vw,24px);}
   .card-note{
     background:var(--paper);
     border-radius:26px;
@@ -151,8 +156,8 @@
   .note-actions{margin-top:30px;text-align:center;}
 
   /* ---------- list ---------- */
-  #screen-list{max-width:1100px;margin-inline:auto;width:100%;}
-  .list-head{text-align:center;padding:0 12px 6px;}
+  #screen-list{max-width:100%;margin-inline:auto;width:100%;min-width:0;}
+  .list-head{text-align:center;padding:0 16px 6px;max-width:640px;margin-inline:auto;width:100%;}
   .list-head h1{
     font-family:"Caveat",cursive;font-weight:700;
     font-size:clamp(2.4rem,10vw,4rem);color:var(--ink);line-height:1;
@@ -166,15 +171,17 @@
   .count{font-family:"Caveat",cursive;font-size:1.5rem;color:var(--rose-deep);min-width:66px;text-align:right;}
 
   .scroller{
-    display:flex;gap:clamp(16px,3vw,26px);
+    --card-w:min(78vw,300px);
+    display:flex;gap:clamp(16px,3vw,22px);
+    width:100%;min-width:0;
     overflow-x:auto;scroll-snap-type:x mandatory;
-    padding:26px clamp(12vw,50%,50%);
+    padding:26px calc((100% - var(--card-w)) / 2);
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
   }
   .scroller::-webkit-scrollbar{display:none;}
   .item{
     scroll-snap-align:center;flex:0 0 auto;
-    width:min(76vw,300px);aspect-ratio:3/4;
+    width:var(--card-w);aspect-ratio:3/4;
     border-radius:24px;display:flex;flex-direction:column;
     justify-content:space-between;padding:26px;
     box-shadow:var(--shadow);position:relative;
