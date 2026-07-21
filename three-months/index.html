@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>for you ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#3d1e3c;
+    --ink-soft:#6b4a6a;
+    --rose:#e85d8a;
+    --rose-deep:#c9436f;
+    --amber:#f0a83c;
+    --paper:#fffaf6;
+    --bg1:#fde3e6;
+    --bg2:#efe4ff;
+    --bg3:#ffeccd;
+    --bg4:#ffe0ea;
+    --shadow:24px 40px 80px -30px rgba(90,30,70,.45);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html,body{height:100%;}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(130deg,var(--bg1),var(--bg2),var(--bg3),var(--bg4));
+    background-size:300% 300%;
+    animation:driftbg 26s ease-in-out infinite;
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  @keyframes driftbg{
+    0%{background-position:0% 40%;}
+    50%{background-position:100% 60%;}
+    100%{background-position:0% 40%;}
+  }
+
+  .stage{
+    min-height:100dvh;
+    display:grid;
+    place-items:center;
+    padding:clamp(20px,5vw,48px);
+  }
+
+  .screen{display:none;width:100%;}
+  .screen.active{display:block;animation:rise .7s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+
+  /* ---------- envelope ---------- */
+  #screen-envelope{max-width:520px;margin-inline:auto;text-align:center;}
+  .eyebrow{
+    font-family:"Caveat",cursive;
+    font-size:clamp(1.5rem,6vw,2.1rem);
+    color:var(--rose-deep);
+    transform:rotate(-3deg);
+    margin-bottom:clamp(20px,5vw,34px);
+  }
+  .env-btn{
+    background:none;border:0;cursor:pointer;display:inline-block;
+    padding:10px;border-radius:24px;
+  }
+  .env-btn:focus-visible{outline:3px solid var(--rose);outline-offset:6px;}
+  .envelope{
+    position:relative;width:min(74vw,260px);aspect-ratio:7/5;margin:0 auto;
+    filter:drop-shadow(12px 22px 30px rgba(90,30,70,.32));
+    transition:transform .5s ease;
+  }
+  .env-btn:hover .envelope{transform:translateY(-4px);}
+  .env-body{
+    position:absolute;inset:0;border-radius:12px;
+    background:linear-gradient(160deg,#fff,#ffeef4);
+    overflow:hidden;z-index:3;
+  }
+  .env-body::before,.env-body::after{
+    content:"";position:absolute;top:0;width:52%;height:100%;
+    background:linear-gradient(160deg,#ffe0ea,#ffd0e0);
+  }
+  .env-body::before{left:0;clip-path:polygon(0 0,100% 50%,0 100%);}
+  .env-body::after{right:0;clip-path:polygon(100% 0,0 50%,100% 100%);}
+  .letter{
+    position:absolute;left:8%;right:8%;top:12%;bottom:-4%;
+    background:var(--paper);border-radius:8px 8px 0 0;z-index:2;
+    box-shadow:0 -6px 18px rgba(90,30,70,.14);
+    display:grid;place-items:center;gap:6px;padding:14px;
+    transition:transform .55s cubic-bezier(.2,.9,.2,1);
+  }
+  .letter small{font-family:"Caveat",cursive;font-size:1.3rem;color:var(--ink-soft);}
+  .letter .h{font-size:1.8rem;}
+  .env-flap{
+    position:absolute;top:0;left:0;right:0;height:52%;z-index:4;
+    background:linear-gradient(160deg,#ffd0e0,#ffbcd3);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;transition:transform .55s ease;border-radius:12px 12px 0 0;
+  }
+  .env-seal{
+    position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);
+    z-index:6;font-size:1.6rem;transition:opacity .3s ease;
+    filter:drop-shadow(0 3px 5px rgba(90,30,70,.3));
+  }
+  .envelope.opened .env-flap{transform:rotateX(180deg);z-index:1;}
+  .envelope.opened .env-seal{opacity:0;}
+  .envelope.opened .letter{transform:translateY(-46%);}
+  .tap-hint{
+    margin-top:clamp(22px,5vw,34px);font-size:1rem;color:var(--ink-soft);
+    letter-spacing:.02em;animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+
+  /* ---------- note ---------- */
+  #screen-note{max-width:620px;margin-inline:auto;}
+  .card-note{
+    background:var(--paper);
+    border-radius:26px;
+    padding:clamp(28px,6vw,52px);
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .card-note .tag{
+    font-family:"Caveat",cursive;color:var(--rose-deep);
+    font-size:1.5rem;transform:rotate(-2deg);display:inline-block;margin-bottom:14px;
+  }
+  .note-body p{
+    font-family:"Fraunces",serif;
+    font-size:clamp(1.12rem,3.4vw,1.4rem);
+    line-height:1.62;color:var(--ink);margin-bottom:1.1em;
+  }
+  .note-body p:last-of-type{margin-bottom:0;}
+  .attach{
+    margin-top:26px;display:flex;align-items:center;gap:12px;
+    background:#f6ecff;border:1px dashed #c9a7e6;border-radius:14px;
+    padding:12px 16px;font-size:.95rem;color:var(--ink-soft);
+  }
+  .attach .file{font-weight:700;color:var(--ink);}
+  .btn{
+    font-family:"Nunito",sans-serif;font-weight:800;font-size:1.05rem;
+    color:#fff;background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    border:0;border-radius:999px;padding:15px 34px;cursor:pointer;
+    box-shadow:0 14px 26px -10px var(--rose-deep);
+    transition:transform .18s ease,box-shadow .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 18px 30px -10px var(--rose-deep);}
+  .btn:active{transform:translateY(0);}
+  .btn:focus-visible{outline:3px solid var(--amber);outline-offset:4px;}
+  .note-actions{margin-top:30px;text-align:center;}
+
+  /* ---------- list ---------- */
+  #screen-list{max-width:1100px;margin-inline:auto;width:100%;}
+  .list-head{text-align:center;padding:0 12px 6px;}
+  .list-head h1{
+    font-family:"Caveat",cursive;font-weight:700;
+    font-size:clamp(2.4rem,10vw,4rem);color:var(--ink);line-height:1;
+  }
+  .list-head .sub{color:var(--ink-soft);margin-top:8px;font-size:1rem;}
+  .meter{
+    max-width:340px;margin:18px auto 4px;display:flex;align-items:center;gap:12px;
+  }
+  .track-bar{flex:1;height:8px;background:#ffffff9c;border-radius:999px;overflow:hidden;}
+  .track-fill{height:100%;width:3%;background:linear-gradient(90deg,var(--amber),var(--rose));border-radius:999px;transition:width .2s ease;}
+  .count{font-family:"Caveat",cursive;font-size:1.5rem;color:var(--rose-deep);min-width:66px;text-align:right;}
+
+  .scroller{
+    display:flex;gap:clamp(16px,3vw,26px);
+    overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:26px clamp(12vw,50%,50%);
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .scroller::-webkit-scrollbar{display:none;}
+  .item{
+    scroll-snap-align:center;flex:0 0 auto;
+    width:min(76vw,300px);aspect-ratio:3/4;
+    border-radius:24px;display:flex;flex-direction:column;
+    justify-content:space-between;padding:26px;
+    box-shadow:var(--shadow);position:relative;
+    transition:transform .3s ease;
+  }
+  .item .num{font-family:"Caveat",cursive;font-size:1.9rem;opacity:.7;}
+  .item .txt{
+    font-family:"Fraunces",serif;font-weight:500;
+    font-size:clamp(1.6rem,5.5vw,2.2rem);line-height:1.2;
+    text-align:left;overflow-wrap:break-word;
+  }
+  .item .foot{font-size:1.4rem;opacity:.5;text-align:right;}
+  .item.script .txt{font-family:"Caveat",cursive;font-size:clamp(2rem,7vw,2.8rem);}
+
+  .item.finale{
+    background:linear-gradient(155deg,#4a234a,#7a2b57);color:var(--paper);
+    box-shadow:0 40px 80px -24px rgba(74,35,74,.7);
+    justify-content:center;align-items:center;text-align:center;gap:14px;
+  }
+  .item.finale .num{color:var(--amber);opacity:1;}
+  .item.finale .txt{
+    font-family:"Caveat",cursive;font-weight:700;
+    font-size:clamp(4rem,20vw,6.5rem);line-height:.9;text-align:center;
+    color:#fff;text-shadow:0 4px 24px rgba(240,168,60,.5);
+  }
+  .item.finale .cap{font-family:"Fraunces",serif;font-style:italic;opacity:.85;}
+
+  .arrows{display:flex;gap:14px;justify-content:center;margin-top:8px;}
+  .arrow{
+    width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--paper);color:var(--rose-deep);font-size:1.4rem;
+    box-shadow:0 10px 22px -10px rgba(90,30,70,.5);
+    transition:transform .15s ease;-webkit-tap-highlight-color:transparent;
+  }
+  .arrow:hover{transform:scale(1.08);}
+  .arrow:active{transform:scale(.96);}
+  .arrow:focus-visible{outline:3px solid var(--rose);outline-offset:3px;}
+  .arrow:disabled{opacity:.4;cursor:default;transform:none;}
+
+  .heart-layer{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;}
+  .fly{position:absolute;bottom:-40px;font-size:1.6rem;animation:fly 3s ease-in forwards;}
+  @keyframes fly{
+    0%{transform:translateY(0) scale(.6);opacity:0;}
+    15%{opacity:1;}
+    100%{transform:translateY(-105dvh) scale(1.2) rotate(20deg);opacity:0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    body{animation:none;}
+    .screen.active{animation:none;}
+    .tap-hint{animation:none;opacity:.8;}
+    .envelope,.letter,.env-flap{transition:none;}
+    .fly{display:none;}
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+
+    <!-- 0. envelope -->
+    <section id="screen-envelope" class="screen active">
+      <div class="eyebrow">our 3 month-iversary ♡</div>
+      <button class="env-btn" id="openBtn" aria-label="Open the letter">
+        <div class="envelope" id="envelope">
+          <div class="letter"><small>a little note</small><span class="h">💌</span></div>
+          <div class="env-body"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal">❤️</div>
+        </div>
+      </button>
+      <p class="tap-hint">tap to open</p>
+    </section>
+
+    <!-- 1. note -->
+    <section id="screen-note" class="screen">
+      <article class="card-note">
+        <span class="tag">for you,</span>
+        <div class="note-body">
+          <p>no amount of words or adjectives can describe why i like you, thanks for being in my life ❤️</p>
+          <p>it can't be a coincidence that out of 8 billion ppl in this world, i were to bump into you — it can't only be called 'fate' and i'm so very grateful for that.</p>
+          <p>on a totally unrelated note, PFA a list of items containing what i like about you (vide post sent on wednesday, 15th July 2026 at 22:57)</p>
+        </div>
+        <div class="attach">
+          📎 <span>please find attached — <span class="file">what_i_like_about_you.list</span></span>
+        </div>
+        <div class="note-actions">
+          <button class="btn" id="continueBtn">continue →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. list -->
+    <section id="screen-list" class="screen">
+      <div class="list-head">
+        <h1 tabindex="-1" id="listTitle">things i like about you</h1>
+        <p class="sub">swipe through — there's a few 🙂</p>
+        <div class="meter">
+          <div class="track-bar"><div class="track-fill" id="fill"></div></div>
+          <div class="count" id="count">1 / 36</div>
+        </div>
+      </div>
+      <div class="scroller" id="scroller" tabindex="0" aria-label="Things i like about you, swipe left and right"></div>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Previous">←</button>
+        <button class="arrow" id="next" aria-label="Next">→</button>
+      </div>
+    </section>
+
+  </div>
+  <div class="heart-layer" id="hearts" aria-hidden="true"></div>
+
+<script>
+  const items = [
+    "smile","hearty laughter","humour","word play skills","eyes","right eye",
+    "left eye","katseye 🤪","voice","how you dance with such ease","pitch control",
+    "ability to store water","cute-aneous tissue","hair","the smell of your hair",
+    "lips","the cute thing on your upper lip","massive biceps","soft hands",
+    "ability to work under zero sleep","perfect height for perfect gap","face",
+    "pretty face","smartness","cleverness","gorjus overall",
+    "how you're great with numbers","your perfect birth date","your competitive side",
+    "music taste","your handwriting (same as mine)","your comforting vibe",
+    "observation skills","25kg clothes","your existence","YOU"
+  ];
+  const tints = ["#ffe6ec","#ece6ff","#e3f6ec","#ffead6","#e2f0ff","#fde0f2"];
+  const total = items.length;
+
+  const $ = (id) => document.getElementById(id);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(id){
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    $(id).classList.add("active");
+    window.scrollTo(0,0);
+  }
+
+  // envelope -> note
+  $("openBtn").addEventListener("click", () => {
+    $("envelope").classList.add("opened");
+    setTimeout(() => show("screen-note"), reduce ? 0 : 850);
+  });
+
+  // note -> list
+  $("continueBtn").addEventListener("click", () => {
+    if(!built) buildCards();
+    show("screen-list");
+    setTimeout(() => $("listTitle").focus({preventScroll:true}), 60);
+    updateMeter();
+  });
+
+  // build cards
+  const scroller = $("scroller");
+  let built = false;
+  function buildCards(){
+    items.forEach((text, i) => {
+      const finale = (i === total - 1);
+      const el = document.createElement("div");
+      el.className = "item" + (finale ? " finale" : "");
+      if(!finale && /handwriting/.test(text)) el.classList.add("script");
+      if(!finale) el.style.background = tints[i % tints.length];
+      const num = "#" + String(i + 1).padStart(2, "0");
+      if(finale){
+        el.innerHTML =
+          '<div class="num">' + num + '</div>' +
+          '<div class="txt">' + text + '</div>' +
+          '<div class="cap">...and that\'s the whole list ♡</div>';
+      } else {
+        el.innerHTML =
+          '<div class="num">' + num + '</div>' +
+          '<div class="txt">' + text + '</div>' +
+          '<div class="foot">♡</div>';
+      }
+      scroller.appendChild(el);
+    });
+    built = true;
+  }
+
+  // active-card tracking
+  let ticking = false, lastActive = -1;
+  function activeIndex(){
+    const cards = scroller.querySelectorAll(".item");
+    const center = scroller.scrollLeft + scroller.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
+    cards.forEach((c, i) => {
+      const cc = c.offsetLeft + c.offsetWidth / 2;
+      const d = Math.abs(cc - center);
+      if(d < bestDist){ bestDist = d; best = i; }
+    });
+    return best;
+  }
+  function updateMeter(){
+    const idx = activeIndex();
+    $("count").textContent = (idx + 1) + " / " + total;
+    $("fill").style.width = (total <= 1 ? 100 : (idx / (total - 1)) * 100) + "%";
+    $("prev").disabled = idx === 0;
+    $("next").disabled = idx === total - 1;
+    if(idx === total - 1 && lastActive !== total - 1) burstHearts();
+    lastActive = idx;
+  }
+  scroller.addEventListener("scroll", () => {
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { updateMeter(); ticking = false; });
+  });
+
+  function scrollToCard(i){
+    const cards = scroller.querySelectorAll(".item");
+    i = Math.max(0, Math.min(total - 1, i));
+    const c = cards[i];
+    if(c) scroller.scrollTo({left: c.offsetLeft - (scroller.clientWidth - c.offsetWidth)/2, behavior: reduce ? "auto" : "smooth"});
+  }
+  $("prev").addEventListener("click", () => scrollToCard(activeIndex() - 1));
+  $("next").addEventListener("click", () => scrollToCard(activeIndex() + 1));
+  scroller.addEventListener("keydown", (e) => {
+    if(e.key === "ArrowRight"){ e.preventDefault(); scrollToCard(activeIndex() + 1); }
+    if(e.key === "ArrowLeft"){ e.preventDefault(); scrollToCard(activeIndex() - 1); }
+  });
+
+  // hearts on finale
+  function burstHearts(){
+    if(reduce) return;
+    const layer = $("hearts");
+    const set = ["❤️","💗","💖","✨","💛"];
+    for(let i = 0; i < 16; i++){
+      const h = document.createElement("span");
+      h.className = "fly";
+      h.textContent = set[i % set.length];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDelay = (Math.random() * 0.6) + "s";
+      h.style.fontSize = (1.2 + Math.random() * 1.4) + "rem";
+      layer.appendChild(h);
+      setTimeout(() => h.remove(), 3800);
+    }
+  }
+</script>
+</body>
+</html>
