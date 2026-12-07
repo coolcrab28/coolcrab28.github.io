@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e8">
+  <meta name="description" content="A little letter for Iyti, with love.">
+  <title>Dearest Iyti 💜💚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fffdf8;
+      --ink: #38313a;
+      --muted: #817783;
+      --purple: #80618e;
+      --green: #6d8870;
+      --line: #e9e0d7;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: #eee7df; }
+    body {
+      margin: 0;
+      padding: 38px 18px;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(128,97,142,.10), transparent 34%),
+        radial-gradient(ellipse at 90% 88%, rgba(109,136,112,.12), transparent 32%),
+        #eee7df;
+      min-height: 100vh;
+    }
+    .letter {
+      position: relative;
+      width: min(100%, 720px);
+      margin: 0 auto;
+      padding: clamp(28px, 7vw, 66px) clamp(23px, 8vw, 76px) 48px;
+      background: var(--paper);
+      border: 1px solid rgba(120, 99, 111, .13);
+      box-shadow: 0 22px 65px rgba(59, 44, 54, .12);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .letter::before, .letter::after {
+      content: '✦'; position: absolute; color: rgba(128,97,142,.23); font-size: 18px;
+    }
+    .letter::before { top: 22px; left: 24px; }
+    .letter::after { right: 24px; bottom: 22px; color: rgba(109,136,112,.28); }
+    .topline {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 18px; padding-bottom: 25px; border-bottom: 1px solid var(--line);
+    }
+    .recipient { font-size: 11px; line-height: 1.8; letter-spacing: .045em; color: #716873; }
+    .recipient strong { display: block; color: var(--ink); font-weight: 600; font-size: 12px; }
+    .date { white-space: nowrap; color: var(--muted); font-size: 11px; letter-spacing: .08em; padding-top: 2px; }
+    .eyebrow {
+      margin: 35px 0 9px; color: var(--purple); font-size: 10px;
+      text-transform: uppercase; letter-spacing: .24em; font-weight: 600;
+    }
+    h1 {
+      margin: 0 0 27px; font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(39px, 8vw, 57px); line-height: 1.03; font-weight: 500;
+      letter-spacing: -.025em;
+    }
+    .body-copy {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 4.3vw, 24px); line-height: 1.62;
+      color: #49414b;
+    }
+    .body-copy p { margin: 0 0 23px; }
+    .photo-wrap { margin: 31px 0 30px; }
+    .photo {
+      display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+      background: linear-gradient(135deg, #eee7f0, #e6eee6);
+      border: 1px solid #e4dbe4; border-radius: 2px;
+    }
+    .photo-placeholder {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 9px; min-height: 210px; color: #786d7b; text-align: center;
+      border: 1px dashed #c9b9cb; background: linear-gradient(135deg, #f5eff6, #f1f5ef);
+      border-radius: 2px; padding: 24px;
+    }
+    .photo-placeholder .camera { font-size: 27px; opacity: .75; }
+    .photo-placeholder span:last-child { font-size: 11px; letter-spacing: .06em; }
+    .photo-caption { margin: 9px 0 0; text-align: center; color: #958b93; font-size: 10px; letter-spacing: .12em; }
+    .hearts { display: inline-block; letter-spacing: .12em; white-space: nowrap; }
+    .signature { margin-top: 33px; padding-top: 23px; border-top: 1px solid var(--line); }
+    .signoff { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: #655b66; }
+    .name { margin-top: 3px; font-family: 'Parisienne', cursive; font-size: 39px; color: var(--purple); }
+    .little-note { margin-top: 23px; text-align: center; color: #aaa0a8; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    @media (max-width: 480px) {
+      body { padding: 13px 10px; }
+      .letter { padding: 29px 23px 37px; }
+      .topline { padding-bottom: 19px; }
+      .recipient { font-size: 10px; }
+      .date { font-size: 9px; }
+      .eyebrow { margin-top: 29px; }
+      .photo-placeholder { min-height: 175px; }
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .letter { box-shadow: none; border: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="letter">
+    <header class="topline">
+      <div class="recipient">
+        <strong>Iyti Jain</strong>
+        Room 55, Dr. Anandi Hostel<br>
+        Maulana Azad Medical College<br>
+        New Delhi, 110002
+      </div>
+      <time class="date" datetime="2026-12-07">07 · 12 · 2026</time>
+    </header>
+
+    <div class="eyebrow">A letter, just for you</div>
+    <h1>Dearest Iyti,</h1>
+
+    <section class="body-copy">
+      <p>I am writing this e-letter to express my deepest gratitude for your existence in my life. You make me the happiest person on Earth, and the happiest version of myself.</p>
+
+      <p>I miss you a little extra here in Goa whenever we are in a pretty and peaceful place. Wish you were here.</p>
+
+      <!-- PHOTO: Add your image to this folder as "photo.jpg" and uncomment the img line below. -->
+      <div class="photo-wrap">
+        <div class="photo-placeholder" id="photo-placeholder">
+          <span class="camera">♡</span>
+          <strong>A little piece of Goa</strong>
+          <span>Add your photo as <code>photo.jpg</code></span>
+        </div>
+        <!-- <img class="photo" src="photo.jpg" alt="A memory from Goa together"> -->
+        <p class="photo-caption">Wish you were here</p>
+      </div>
+
+      <p>Can’t wait to solve the murder mystery case with you. We will have such a great time playing cards too. Hope we can change flat’s perception for us, and link it to better memories <span class="hearts">💜💚</span></p>
+    </section>
+
+    <footer class="signature">
+      <div class="signoff">Love,</div>
+      <div class="name">Lakshya</div>
+    </footer>
+    <div class="little-note">with love · always</div>
+  </main>
+</body>
+</html>
